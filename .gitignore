@@ -1,0 +1,76 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python venvs
+.venv/
+venv/
+env/
+ENV/
+.env/
+.env.*
+!.env.example
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Local runtime files
+*.log
+*.pid
+*.sqlite
+*.sqlite3
+tmp/
+temp/
+.cache/
+
+# Audio/video media
+uploads/
+downloads/
+output/
+outputs/
+artifacts/
+models/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.mov
+*.avi
+*.mkv
+*.srt
+*.vtt
+
+# Node & frontend caches
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Common compiled/build caches
+target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+agent.md
+
+# OS
+.DS_Store
+._*

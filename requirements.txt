@@ -1,0 +1,15 @@
+fastapi
+python-multipart
+uvicorn[standard]
+
+# Python bindings only. The native FFmpeg executable is a system dependency
+# and must be installed separately:
+#   macOS: brew install ffmpeg
+#   Debian/Ubuntu: sudo apt-get install ffmpeg
+#   Fedora: sudo dnf install ffmpeg
+ffmpeg-python
+
+# Whisper backend options. Apple Silicon uses mlx-whisper; other
+# platforms can use faster-whisper for CUDA or CPU fallback.
+mlx-whisper; platform_system == "Darwin" and platform_machine == "arm64"
+faster-whisper; platform_system != "Darwin" or platform_machine != "arm64"
