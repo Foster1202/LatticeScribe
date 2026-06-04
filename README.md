@@ -11,11 +11,13 @@
 ![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-009688)
 ![Frontend: React](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB)
 
+**Language:** [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md)
+
 </div>
 
 ---
 
-## 1. Header & Project Identity
+## 1. Introduction
 
 **LatticeScribe** is a completely local, privacy-focused transcription tool for turning audio and video files into highly accurate subtitle files. It pairs a FastAPI backend with a modern React frontend and automatically routes transcription work to the best available local engine:
 
@@ -240,7 +242,7 @@ curl -L "http://localhost:8000/api/download/<task_id>?format=vtt" -o transcript.
 
 ---
 
-## 8. Contributing & License
+## 7. Contributing & License
 
 Contributions are welcome. If you want to improve hardware routing, add frontend polish, expand subtitle handling, harden task persistence, or improve installation paths, open an issue or pull request.
 
