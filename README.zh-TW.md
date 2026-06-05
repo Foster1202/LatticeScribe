@@ -60,8 +60,8 @@
 - 提供轉錄預覽、媒體預覽和一鍵字幕下載。
 
 <p align="center">
-  <img src="./images/Screenshot%202026-06-03%20at%2018.20.18.png" alt="LatticeScribe transcription results" width="48%">
-  <img src="./images/Screenshot%202026-06-03%20at%2018.23.01.png" alt="LatticeScribe upload interface" width="48%">
+  <img src="./images/homepage.png" alt="LatticeScribe homepage" width="48%">
+  <img src="./images/example_result.png" alt="LatticeScribe example result" width="48%">
 </p>
 
 ---
