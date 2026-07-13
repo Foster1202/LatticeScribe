@@ -70,6 +70,9 @@ target/
 *.swp
 *.swo
 agent.md
+GOAL.md
+CODEX_PROGRESS.md
+CODEX_TASKS.md
 
 # OS
 .DS_Store
