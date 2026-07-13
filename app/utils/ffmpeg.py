@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -10,12 +12,17 @@ class FFmpegError(RuntimeError):
 
 
 def find_ffmpeg_binary(configured_path: str | Path | None = None) -> str:
-    """Resolve an FFmpeg executable from an explicit path or the system PATH."""
+    """Resolve FFmpeg by explicit path, desktop env, frozen bundle, then PATH."""
     if configured_path:
-        binary = Path(configured_path).expanduser()
-        if binary.is_file():
-            return str(binary)
-        raise FFmpegError(f"Configured FFmpeg binary does not exist: {binary}")
+        return _validated_binary(configured_path, "Configured")
+
+    desktop_path = os.getenv("LATTICESCRIBE_FFMPEG_PATH")
+    if desktop_path:
+        return _validated_binary(desktop_path, "Desktop")
+
+    for bundled in _frozen_ffmpeg_candidates():
+        if bundled.is_file() and os.access(bundled, os.X_OK):
+            return str(bundled)
 
     binary = shutil.which("ffmpeg")
     if binary:
@@ -24,6 +31,33 @@ def find_ffmpeg_binary(configured_path: str | Path | None = None) -> str:
     raise FFmpegError(
         "FFmpeg binary was not found. Install FFmpeg or provide an explicit path."
     )
+
+
+def _validated_binary(path: str | Path, label: str) -> str:
+    binary = Path(path).expanduser()
+    if not binary.is_file():
+        raise FFmpegError(f"{label} FFmpeg binary does not exist: {binary}")
+    if not os.access(binary, os.X_OK):
+        raise FFmpegError(f"{label} FFmpeg binary is not executable: {binary}")
+    return str(binary)
+
+
+def _frozen_ffmpeg_candidates() -> list[Path]:
+    if not getattr(sys, "frozen", False):
+        return []
+    candidates: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        root = Path(meipass)
+        candidates.extend((root / "ffmpeg" / "ffmpeg", root / "ffmpeg"))
+    executable = Path(sys.executable).resolve()
+    for parent in executable.parents:
+        if parent.name == "Resources":
+            candidates.append(parent / "ffmpeg" / "ffmpeg")
+            break
+    if len(executable.parents) >= 3:
+        candidates.append(executable.parents[2] / "ffmpeg" / "ffmpeg")
+    return candidates
 
 
 def extract_audio_to_wav(

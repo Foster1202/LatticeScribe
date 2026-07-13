@@ -1,0 +1,6 @@
+# build_backend.sh MUST install this file using pip --no-deps. mlx-whisper
+# declares torch even though its normal MLX transcription path does not import
+# torch; shipping torch would add a large, unused runtime.
+-c constraints-arm64.txt
+
+mlx-whisper==0.4.3

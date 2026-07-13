@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

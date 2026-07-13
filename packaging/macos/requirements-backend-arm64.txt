@@ -1,0 +1,22 @@
+# Runtime packages for the Apple Silicon desktop sidecar.
+#
+# mlx-whisper is installed separately with --no-deps by build_backend.sh after
+# verify_torch_exclusion.py proves that the selected MLX execution path does
+# not import its optional torch compatibility module.
+-c constraints-arm64.txt
+
+fastapi==0.136.3
+uvicorn==0.48.0
+pydantic==2.13.4
+python-multipart==0.0.30
+
+mlx==0.31.2
+mlx-metal==0.31.2
+numpy==2.4.6
+numba==0.65.1
+llvmlite==0.47.0
+scipy==1.17.1
+tiktoken==0.13.0
+huggingface-hub==1.17.0
+tqdm==4.67.3
+more-itertools==11.1.0

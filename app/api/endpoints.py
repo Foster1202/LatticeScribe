@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import re
 import tempfile
 from pathlib import Path
 from threading import Lock
 from typing import Any, Literal
+import unicodedata
 
 from fastapi import (
     APIRouter,
@@ -43,9 +46,12 @@ from app.utils.subtitle import segments_to_srt, segments_to_vtt
 
 
 router = APIRouter(prefix="/api", tags=["api"])
+LOGGER = logging.getLogger(__name__)
 
 _CHUNK_SIZE = 1024 * 1024
 _PROCESSING_LOCK = Lock()
+_MAX_SUBTITLE_STEM_LENGTH = 120
+_UNSAFE_FILENAME_CHARACTERS = frozenset('<>:"/\\|?*')
 _WORK_DIR = Path(
     os.getenv(
         "TRANSCRIPTION_WORK_DIR",
@@ -263,7 +269,7 @@ async def download_subtitle(
     return FileResponse(
         path=subtitle_path,
         media_type=media_type,
-        filename=f"{task_id}.{normalized_format}",
+        filename=_subtitle_download_filename(task, normalized_format),
     )
 
 
@@ -388,8 +394,10 @@ def process_transcription_task(
                 metadata={"segments_path": str(segments_path)},
             )
     except (FFmpegError, WhisperEngineError, ValueError, OSError) as exc:
+        LOGGER.exception("Transcription task %s failed", task_id)
         fail_task(task_id, str(exc))
     except Exception as exc:  # Defensive guard so background failures are visible.
+        LOGGER.exception("Transcription task %s failed unexpectedly", task_id)
         fail_task(task_id, f"Unexpected transcription failure: {exc}")
     finally:
         if engine is not None:
@@ -447,6 +455,27 @@ def _upload_path(task_dir: Path, filename: str | None) -> Path:
     if not suffix or len(suffix) > 16:
         suffix = ".media"
     return task_dir / f"input{suffix}"
+
+
+def _subtitle_download_filename(task: dict[str, Any], output_format: str) -> str:
+    """Build a safe Save Panel/browser filename from the uploaded media name."""
+    original = (task.get("metadata") or {}).get("original_filename")
+    raw_name = original if isinstance(original, str) else ""
+    # Treat both POSIX and Windows separators as untrusted path components.
+    leaf_name = raw_name.replace("\\", "/").rsplit("/", 1)[-1]
+    stem = unicodedata.normalize("NFKC", Path(leaf_name).stem)
+    sanitized = "".join(
+        " "
+        if character in _UNSAFE_FILENAME_CHARACTERS
+        or unicodedata.category(character).startswith("C")
+        else character
+        for character in stem
+    )
+    sanitized = re.sub(r"\s+", " ", sanitized).strip(" .")
+    sanitized = sanitized[:_MAX_SUBTITLE_STEM_LENGTH].rstrip(" .")
+    if not sanitized:
+        sanitized = "LatticeScribe-Subtitles"
+    return f"{sanitized}.{output_format}"
 
 
 def _write_segments_file(path: Path, segments: list[dict[str, float | str]]) -> None:

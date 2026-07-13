@@ -9,10 +9,17 @@ import type {
   TranscriptionRequest,
   TranscriptionTask,
 } from "../types/api";
+import { normalizeApiBaseUrl } from "./apiBase";
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+// Keep the selection compile-time-visible so Vite removes the browser-only
+// localhost fallback entirely from desktop production bundles.
+export const API_BASE_URL = normalizeApiBaseUrl(
+  import.meta.env.VITE_API_BASE_URL !== undefined
+    ? import.meta.env.VITE_API_BASE_URL
+    : import.meta.env.VITE_LATTICESCRIBE_DESKTOP === "1"
+      ? ""
+      : "http://localhost:8000",
+);
 
 const api = axios.create({
   baseURL: API_BASE_URL,

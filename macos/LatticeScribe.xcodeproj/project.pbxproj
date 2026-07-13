@@ -1,0 +1,454 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* LatticeScribeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* LatticeScribeApp.swift */; };
+		100000000000000000000002 /* StartupPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* StartupPhase.swift */; };
+		100000000000000000000003 /* BackendSupervisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* BackendSupervisor.swift */; };
+		100000000000000000000004 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* AppLogger.swift */; };
+		100000000000000000000005 /* BackendResourceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* BackendResourceLocator.swift */; };
+		100000000000000000000006 /* AppDirectories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* AppDirectories.swift */; };
+		100000000000000000000007 /* DownloadCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* DownloadCoordinator.swift */; };
+		100000000000000000000008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ContentView.swift */; };
+		100000000000000000000009 /* StartupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* StartupView.swift */; };
+		10000000000000000000000A /* FailureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* FailureView.swift */; };
+		10000000000000000000000B /* LatticeWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* LatticeWebView.swift */; };
+		10000000000000000000000C /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000C /* AppCommands.swift */; };
+		10000000000000000000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* Assets.xcassets */; };
+		10000000000000000000000E /* LatticeScribeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000010 /* LatticeScribeTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		900000000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 800000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 700000000000000000000001;
+			remoteInfo = LatticeScribe;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* LatticeScribeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeScribeApp.swift; sourceTree = "<group>"; };
+		200000000000000000000002 /* StartupPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupPhase.swift; sourceTree = "<group>"; };
+		200000000000000000000003 /* BackendSupervisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendSupervisor.swift; sourceTree = "<group>"; };
+		200000000000000000000004 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
+		200000000000000000000005 /* BackendResourceLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendResourceLocator.swift; sourceTree = "<group>"; };
+		200000000000000000000006 /* AppDirectories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDirectories.swift; sourceTree = "<group>"; };
+		200000000000000000000007 /* DownloadCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadCoordinator.swift; sourceTree = "<group>"; };
+		200000000000000000000008 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		200000000000000000000009 /* StartupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupView.swift; sourceTree = "<group>"; };
+		20000000000000000000000A /* FailureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FailureView.swift; sourceTree = "<group>"; };
+		20000000000000000000000B /* LatticeWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeWebView.swift; sourceTree = "<group>"; };
+		20000000000000000000000C /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
+		20000000000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		20000000000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		20000000000000000000000F /* LatticeScribe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LatticeScribe.entitlements; sourceTree = "<group>"; };
+		200000000000000000000010 /* LatticeScribeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeScribeTests.swift; sourceTree = "<group>"; };
+		200000000000000000000011 /* LatticeScribe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LatticeScribe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000012 /* LatticeScribeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LatticeScribeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		600000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		300000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000002 /* LatticeScribe */,
+				300000000000000000000008 /* LatticeScribeTests */,
+				300000000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		300000000000000000000002 /* LatticeScribe */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000003 /* App */,
+				300000000000000000000004 /* Models */,
+				300000000000000000000005 /* Services */,
+				300000000000000000000006 /* Views */,
+				300000000000000000000007 /* Support */,
+				20000000000000000000000D /* Assets.xcassets */,
+				20000000000000000000000E /* Info.plist */,
+				20000000000000000000000F /* LatticeScribe.entitlements */,
+			);
+			path = LatticeScribe;
+			sourceTree = "<group>";
+		};
+		300000000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000001 /* LatticeScribeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		300000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000002 /* StartupPhase.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		300000000000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000006 /* AppDirectories.swift */,
+				200000000000000000000004 /* AppLogger.swift */,
+				200000000000000000000005 /* BackendResourceLocator.swift */,
+				200000000000000000000003 /* BackendSupervisor.swift */,
+				200000000000000000000007 /* DownloadCoordinator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		300000000000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000008 /* ContentView.swift */,
+				20000000000000000000000A /* FailureView.swift */,
+				20000000000000000000000B /* LatticeWebView.swift */,
+				200000000000000000000009 /* StartupView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		300000000000000000000007 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				20000000000000000000000C /* AppCommands.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		300000000000000000000008 /* LatticeScribeTests */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000010 /* LatticeScribeTests.swift */,
+			);
+			path = LatticeScribeTests;
+			sourceTree = "<group>";
+		};
+		300000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000011 /* LatticeScribe.app */,
+				200000000000000000000012 /* LatticeScribeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		700000000000000000000001 /* LatticeScribe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000002 /* Build configuration list for PBXNativeTarget "LatticeScribe" */;
+			buildPhases = (
+				600000000000000000000001 /* Sources */,
+				600000000000000000000002 /* Frameworks */,
+				600000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LatticeScribe;
+			packageProductDependencies = (
+			);
+			productName = LatticeScribe;
+			productReference = 200000000000000000000011 /* LatticeScribe.app */;
+			productType = "com.apple.product-type.application";
+		};
+		700000000000000000000002 /* LatticeScribeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000003 /* Build configuration list for PBXNativeTarget "LatticeScribeTests" */;
+			buildPhases = (
+				600000000000000000000004 /* Sources */,
+				600000000000000000000005 /* Frameworks */,
+				600000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				900000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = LatticeScribeTests;
+			packageProductDependencies = (
+			);
+			productName = LatticeScribeTests;
+			productReference = 200000000000000000000012 /* LatticeScribeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		800000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					700000000000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					700000000000000000000002 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 700000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000001 /* Build configuration list for PBXProject "LatticeScribe" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 300000000000000000000001;
+			productRefGroup = 300000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				700000000000000000000001 /* LatticeScribe */,
+				700000000000000000000002 /* LatticeScribeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		600000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10000000000000000000000D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		600000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000004 /* AppLogger.swift in Sources */,
+				100000000000000000000006 /* AppDirectories.swift in Sources */,
+				10000000000000000000000C /* AppCommands.swift in Sources */,
+				100000000000000000000005 /* BackendResourceLocator.swift in Sources */,
+				100000000000000000000003 /* BackendSupervisor.swift in Sources */,
+				100000000000000000000008 /* ContentView.swift in Sources */,
+				100000000000000000000007 /* DownloadCoordinator.swift in Sources */,
+				10000000000000000000000A /* FailureView.swift in Sources */,
+				100000000000000000000001 /* LatticeScribeApp.swift in Sources */,
+				10000000000000000000000B /* LatticeWebView.swift in Sources */,
+				100000000000000000000002 /* StartupPhase.swift in Sources */,
+				100000000000000000000009 /* StartupView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10000000000000000000000E /* LatticeScribeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		900000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 700000000000000000000001 /* LatticeScribe */;
+			targetProxy = 900000000000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEAD_CODE_STRIPPING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_ENTITLEMENTS = LatticeScribe/LatticeScribe.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LatticeScribe/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.foster1202.LatticeScribe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_ENTITLEMENTS = LatticeScribe/LatticeScribe.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LatticeScribe/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.foster1202.LatticeScribe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B00000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.foster1202.LatticeScribeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LatticeScribe.app/Contents/MacOS/LatticeScribe";
+			};
+			name = Debug;
+		};
+		B00000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.foster1202.LatticeScribeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LatticeScribe.app/Contents/MacOS/LatticeScribe";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000001 /* Build configuration list for PBXProject "LatticeScribe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00000000000000000000001 /* Debug */,
+				B00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000002 /* Build configuration list for PBXNativeTarget "LatticeScribe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00000000000000000000003 /* Debug */,
+				B00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000003 /* Build configuration list for PBXNativeTarget "LatticeScribeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00000000000000000000005 /* Debug */,
+				B00000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 800000000000000000000001 /* Project object */;
+}

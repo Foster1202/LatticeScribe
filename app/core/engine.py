@@ -3,6 +3,7 @@ from __future__ import annotations
 import gc
 import importlib
 import importlib.util
+import logging
 import platform
 import shutil
 import subprocess
@@ -18,6 +19,7 @@ Quantization = Literal["int8", "float16"]
 
 SUPPORTED_QUANTIZATIONS: frozenset[str] = frozenset({"int8", "float16"})
 DEFAULT_MODEL_SIZE = "base"
+LOGGER = logging.getLogger(__name__)
 
 MLX_MODEL_REPOS: dict[str, str] = {
     "tiny": "mlx-community/whisper-tiny-mlx",
@@ -434,6 +436,7 @@ def _import_required(module_name: str, install_hint: str) -> Any:
     try:
         return importlib.import_module(module_name)
     except ImportError as exc:
+        LOGGER.exception("Unable to import transcription runtime module %s", module_name)
         raise EngineDependencyError(f"Unable to import {module_name}. {install_hint}") from exc
 
 
