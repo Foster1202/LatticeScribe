@@ -29,6 +29,18 @@
 
 ---
 
+## macOS App (DMG)
+
+The repository includes an additive native macOS distribution target: a SwiftUI/AppKit application that displays the existing React workflow in a restricted `WKWebView` and supervises a bundled, loopback-only FastAPI sidecar.
+
+For the default 0.1.0 arm64 release, open `LatticeScribe-0.1.0-arm64.dmg`, drag `LatticeScribe.app` to Applications, and open it normally. The app needs no Terminal, separate browser, user-installed Python or Node.js, Homebrew, or system FFmpeg. Choose or drag media in the existing interface; SRT and VTT downloads use a native macOS save panel.
+
+The current packaged profile is **Apple Silicon (arm64), macOS 26.0 or later**. It uses MLX and does not claim Intel or Universal 2 support. Whisper model weights are deliberately excluded from the DMG, so the first use of each model requires internet access and can take longer; completed model downloads persist for later offline use.
+
+The original browser workflow below remains fully supported. Source development still needs FFmpeg on `PATH`; only the packaged app bundles FFmpeg. See [LatticeScribe for macOS](./docs/macos-app.md) for architecture, local/Codex Run commands, pinned toolchains, reproducible release packaging, signing/notarization, persistent paths, tests, cleanup, and troubleshooting.
+
+---
+
 ## 2. Core Features
 
 ### 🔒 100% Local & Privacy-First
@@ -80,9 +92,11 @@
 
 ## 4. Prerequisites
 
-### Required
+### Required for source/browser development
 
 **FFmpeg must be installed on the host system** and available on your `PATH`.
+
+> The installed macOS `.app` bundles its verified FFmpeg executable and does not require Homebrew or a system FFmpeg installation.
 
 #### macOS
 

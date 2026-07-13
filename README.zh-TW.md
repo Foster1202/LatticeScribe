@@ -29,6 +29,18 @@
 
 ---
 
+## macOS 應用程式（DMG）
+
+倉庫還包含一個附加的原生 macOS 發佈目標：SwiftUI/AppKit 應用程式在受限的 `WKWebView` 中顯示現有 React 工作流程，並管理僅監聽本機迴環位址的內建 FastAPI 服務。
+
+使用預設的 0.1.0 arm64 發行版時，開啟 `LatticeScribe-0.1.0-arm64.dmg`，將 `LatticeScribe.app` 拖入「應用程式」，然後正常開啟。無需終端機、獨立瀏覽器、使用者安裝的 Python/Node.js、Homebrew 或系統 FFmpeg；SRT/VTT 下載會顯示原生 macOS 儲存面板。
+
+目前打包設定僅支援 **Apple Silicon（arm64）、macOS 26.0 或更新版本**，不宣稱支援 Intel 或 Universal 2。DMG 不包含 Whisper 模型權重，因此首次使用每個模型時需要連線且可能較慢；下載完成的模型會持久保留，之後可離線重複使用。
+
+下方原有瀏覽器工作流程仍完整支援。原始碼開發仍需在 `PATH` 中提供 FFmpeg；僅打包後的應用程式內建 FFmpeg。架構、Codex Run、本機建置、簽署/公證、資料路徑、測試與疑難排解請參閱 [macOS 應用程式文件](./docs/macos-app.md)。
+
+---
+
 ## 2. 核心功能
 
 ### 🔒 100% 本地執行與隱私優先
@@ -80,9 +92,11 @@
 
 ## 4. 前置條件
 
-### 必需
+### 原始碼/瀏覽器開發必需
 
 **必須安裝 FFmpeg**，並確保它可以透過 `PATH` 呼叫。
+
+> 已安裝的 macOS `.app` 內含經過驗證的 FFmpeg 執行檔，不需要 Homebrew 或系統 FFmpeg。
 
 #### macOS
 
